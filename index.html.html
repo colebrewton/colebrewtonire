@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cole Brewton | Industrial Real Estate | DFW</title>
+<meta name="description" content="Cole Brewton is a top-producing industrial real estate broker in Dallas-Fort Worth. SIOR MA. $250M+ in transactions. Investment Sales, Owner Representation, New Development.">
+<meta property="og:title" content="Cole Brewton | Industrial Real Estate Expert — DFW">
+<meta property="og:description" content="300+ industrial transactions. $250M+ in sales volume. SIOR MA serving Dallas-Fort Worth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://colebrewtonire.com">
+<meta name="robots" content="index, follow">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cole Brewton",
+  "jobTitle": "Industrial Real Estate Broker",
+  "description": "Top-producing industrial real estate broker in Dallas-Fort Worth specializing in investment sales, owner representation, and new development. SIOR MA with 300+ transactions and $250M+ in closed volume.",
+  "url": "https://colebrewtonire.com",
+  "email": "cbrewton@mercer-company.com",
+  "telephone": "+19726891130",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dallas",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Dallas-Fort Worth"
+  },
+  "memberOf": [
+    {"@type": "Organization", "name": "SIOR — Member Associate"},
+    {"@type": "Organization", "name": "NAIOP"}
+  ],
+  "sameAs": ["https://www.linkedin.com/in/colebrewton"]
+}
+
+// Testimonial carousel
+(function() {
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.testimonial-dot');
+  let current = 2;
+  let timer;
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    dots[current].setAttribute('aria-selected', 'false');
+    current = index;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    dots[current].setAttribute('aria-selected', 'true');
+  }
+
+  function next() {
+    goTo((current + 1) % slides.length);
+  }
+
+  function startTimer() {
+    timer = setInterval(next, 10000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goTo(parseInt(dot.dataset.index));
+      resetTimer();
+    });
+  });
+
+  startTimer();
+})();
+
+
+// Animated counter for stats
+(function() {
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    // Start from ~10% of target for dramatic effect
+    const startVal = Math.floor(target * 0.08);
+
+    function ease(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = ease(progress);
+      const current = Math.floor(startVal + (target - startVal) * eased);
+      el.textContent = prefix + current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => observer.observe(el));
+})();
+
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+  --text-hero: clamp(3rem,     0.5rem  + 7vw,    7rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-sm: 0.25rem; --radius-md: 0.375rem;
+  --radius-lg: 0.5rem; --radius-xl: 0.75rem;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --content-default: 1100px;
+  --content-narrow: 720px;
+}
+
+[data-theme="dark"] {
+  --color-bg:      #0d0d0b;
+  --color-surface: #111110;
+  --color-surface-2: #161614;
+  --color-surface-offset: #1c1c19;
+  --color-border:  rgba(255,255,255,0.08);
+  --color-divider: rgba(255,255,255,0.06);
+  --color-text:    #e8e6e0;
+  --color-text-muted: #9a9890;
+  --color-text-faint: #4a4845;
+  --color-text-inverse: #0d0d0b;
+  --color-primary: #c8a96e;
+  --color-primary-hover: #d4bb88;
+  --color-primary-dim: rgba(200,169,110,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+[data-theme="light"] {
+  --color-bg:      #f5f4f0;
+  --color-surface: #faf9f6;
+  --color-surface-2: #ffffff;
+  --color-surface-offset: #edecea;
+  --color-border:  rgba(0,0,0,0.1);
+  --color-divider: rgba(0,0,0,0.07);
+  --color-text:    #1a1916;
+  --color-text-muted: #6b6960;
+  --color-text-faint: #b0aea8;
+  --color-text-inverse: #f5f4f0;
+  --color-primary: #8b6d3a;
+  --color-primary-hover: #6d5228;
+  --color-primary-dim: rgba(139,109,58,0.1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.14);
+}
+
+/* ─── BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-font-smoothing: antialiased; }
+body { padding-top: 0; }
+body { min-height: 100dvh; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background: var(--color-bg); line-height: 1.6; transition: background var(--transition), color var(--transition); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; transition: color var(--transition); }
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+h1,h2,h3,h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.1; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--color-primary-dim); color: var(--color-text); }
+:focus-visible { outline: 1px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ─── LAYOUT ─── */
+.container { max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6); }
+.container--narrow { max-width: var(--content-narrow); margin-inline: auto; padding-inline: var(--space-6); }
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: var(--space-4) var(--space-6);
+  min-height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,13,11,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition);
+}
+[data-theme="light"] .nav { background: rgba(245,244,240,0.88); }
+
+.nav-logo {
+  display: flex; align-items: center;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.nav-logo-wordmark {
+  display: flex; flex-direction: column; gap: 3px;
+  align-items: center;
+  position: relative;
+  padding-bottom: 5px;
+}
+.nav-logo-wordmark::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px; background: var(--color-primary);
+}
+.nav-logo-name {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  line-height: 1;
+}
+.nav-logo-designation {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  line-height: 1;
+}
+.nav-links {
+  display: flex; align-items: center; gap: var(--space-8);
+  list-style: none;
+}
+.nav-links a {
+  font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--color-text); }
+.nav-links .nav-cta a {
+  color: var(--color-primary); border: 1px solid rgba(200,169,110,0.35);
+  padding: var(--space-2) var(--space-5); border-radius: var(--radius-sm);
+}
+.nav-links .nav-cta a:hover { background: var(--color-primary-dim); color: var(--color-primary-hover); }
+
+.nav-right { display: flex; align-items: center; gap: var(--space-4); }
+.theme-toggle {
+  padding: var(--space-2); border-radius: var(--radius-md);
+  color: var(--color-text-muted); transition: color var(--transition), background var(--transition);
+}
+.theme-toggle:hover { color: var(--color-text); background: var(--color-surface-offset); }
+
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; padding: var(--space-2); }
+.nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--color-text); transition: var(--transition); border-radius: 2px; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: flex-end;
+  padding-top: 70px; /* nav height */
+  padding-bottom: clamp(var(--space-16), 10vw, var(--space-32));
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url('https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/86424104-0826-41ca-9dc6-50ae0f303fef.png');
+  background-size: cover; background-position: center 40%;
+  filter: brightness(0.35);
+}
+.hero-gradient {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, var(--color-bg) 0%, rgba(13,13,11,0.5) 40%, transparent 70%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: var(--content-default); margin-inline: auto;
+  padding-inline: var(--space-6); width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-primary);
+  margin-bottom: var(--space-5);
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 32px; height: 1px;
+  background: var(--color-primary);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+  max-width: 14ch;
+}
+.hero-title em { font-style: italic; color: var(--color-primary); }
+.hero-subtitle {
+  font-size: var(--text-lg); font-weight: 300;
+  color: var(--color-text-muted); max-width: 50ch;
+  line-height: 1.55; margin-bottom: var(--space-10);
+}
+.hero-actions { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-primary); color: var(--color-bg);
+  font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted); font-size: var(--text-sm);
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--radius-sm); transition: all var(--transition);
+}
+.btn-ghost:hover { border-color: var(--color-text-muted); color: var(--color-text); }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-8) 0;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; divide-x: 1px solid var(--color-border);
+}
+.stat-item {
+  padding: var(--space-4) var(--space-8);
+  border-right: 1px solid var(--color-border);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  font-weight: 600; color: var(--color-primary); line-height: 1;
+  margin-bottom: var(--space-1);
+}
+.stat-label {
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted);
+}
+
+/* ─── SECTION BASE ─── */
+.section { padding-block: clamp(var(--space-16), 8vw, var(--space-32)); }
+.section-eyebrow {
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-primary);
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.section-eyebrow::before {
+  content: ''; display: block; width: 24px; height: 1px;
+  background: var(--color-primary);
+}
+.section-title {
+  font-size: var(--text-3xl); font-weight: 600;
+  color: var(--color-text); margin-bottom: var(--space-6);
+}
+.section-body {
+  font-size: var(--text-base); color: var(--color-text-muted);
+  line-height: 1.75; max-width: 60ch;
+}
+
+/* ─── ABOUT ─── */
+.about { background: var(--color-bg); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--space-12), 6vw, var(--space-24));
+  align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image-bg {
+  position: absolute; inset: -20px; z-index: 0;
+  background-image: url('https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/21bf98d6-b354-4474-99a8-7e42544ccb5a.png');
+  background-size: cover; background-position: center;
+  border-radius: var(--radius-lg); filter: brightness(0.25) saturate(0.5);
+}
+.about-photo {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 380px; margin: 0 auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-border);
+  display: block;
+}
+.about-credentials {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+.credential-badge {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted);
+  width: fit-content;
+}
+.credential-badge svg { color: var(--color-primary); flex-shrink: 0; }
+.about-text .section-body { max-width: 100%; margin-bottom: var(--space-6); }
+.about-text .section-body + .section-body { margin-top: var(--space-4); }
+
+/* ─── SERVICES ─── */
+.services { background: var(--color-surface); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin-top: var(--space-12);
+}
+.service-card {
+  background: var(--color-surface-offset);
+  padding: clamp(var(--space-8), 4vw, var(--space-12));
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  transition: background var(--transition), border-color var(--transition);
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--color-primary);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service-card:hover { background: var(--color-surface-2); border-color: rgba(200,169,110,0.2); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-number {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  font-weight: 400; color: var(--color-text-faint);
+  line-height: 1; margin-bottom: var(--space-6);
+}
+.service-title {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; color: var(--color-text);
+  margin-bottom: var(--space-4); line-height: 1.2;
+}
+.service-body {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* ─── APPROACH ─── */
+.approach { background: var(--color-bg); }
+.approach-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: clamp(var(--space-12), 6vw, var(--space-24));
+  align-items: start; margin-top: var(--space-12);
+}
+.approach-items { display: flex; flex-direction: column; gap: 0; }
+.approach-item {
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-divider);
+  display: grid; grid-template-columns: 40px 1fr; gap: var(--space-5);
+}
+.approach-item:first-child { border-top: 1px solid var(--color-divider); }
+.approach-num {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  color: var(--color-primary); font-weight: 400; padding-top: 2px;
+}
+.approach-item-title {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 600; color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+.approach-item-body { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; }
+.approach-pullquote {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: clamp(var(--space-10), 5vw, var(--space-16));
+  border-radius: var(--radius-md);
+  position: sticky; top: 100px;
+}
+.pullquote-text {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 500; font-style: italic;
+  color: var(--color-text); line-height: 1.4;
+  margin-bottom: var(--space-6);
+}
+.pullquote-text em { color: var(--color-primary); font-style: normal; }
+.pullquote-attr {
+  font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── BLOG ─── */
+.blog { background: var(--color-surface); }
+.blog-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-1); margin-top: var(--space-12);
+}
+.blog-card {
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  padding: var(--space-8);
+  transition: border-color var(--transition);
+  cursor: pointer;
+}
+.blog-card:hover { border-color: rgba(200,169,110,0.3); }
+.blog-card.featured { grid-row: span 2; display: flex; flex-direction: column; }
+.blog-tag {
+  font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+.blog-card-title {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; color: var(--color-text); line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+.blog-card.featured .blog-card-title { font-size: var(--text-2xl); }
+.blog-excerpt {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.7; flex: 1;
+}
+.blog-meta {
+  font-size: var(--text-xs); color: var(--color-text-faint);
+  margin-top: var(--space-6); display: flex; gap: var(--space-4);
+  letter-spacing: 0.05em;
+}
+.blog-cta-row {
+  margin-top: var(--space-10); text-align: center;
+}
+.blog-note {
+  font-size: var(--text-sm); color: var(--color-text-faint);
+  font-style: italic; margin-bottom: var(--space-4);
+}
+
+/* ─── CONTACT ─── */
+.contact { background: var(--color-bg); }
+.contact-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--space-12), 6vw, var(--space-24));
+  align-items: start;
+}
+.contact-tagline {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  font-weight: 600; color: var(--color-text); line-height: 1.15;
+  margin-bottom: var(--space-6);
+}
+.contact-tagline em { color: var(--color-primary); font-style: italic; }
+.contact-body { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; margin-bottom: var(--space-10); }
+.contact-links { display: flex; flex-direction: column; gap: var(--space-4); }
+.contact-link {
+  display: flex; align-items: center; gap: var(--space-4);
+  font-size: var(--text-base); color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+.contact-link:hover { color: var(--color-primary); }
+.contact-link-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  color: var(--color-primary);
+}
+.contact-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: clamp(var(--space-8), 4vw, var(--space-12));
+  border-radius: var(--radius-md);
+}
+.contact-form h3 {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 600; color: var(--color-text); margin-bottom: var(--space-6);
+}
+.form-group { margin-bottom: var(--space-5); }
+.form-label {
+  display: block; font-size: var(--text-xs); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: var(--space-2);
+}
+.form-input {
+  width: 100%; padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); font-size: var(--text-sm);
+  color: var(--color-text); font-family: var(--font-body);
+  transition: border-color var(--transition);
+}
+.form-input::placeholder { color: var(--color-text-faint); }
+.form-input:focus { outline: none; border-color: var(--color-primary); }
+textarea.form-input { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; padding: var(--space-4);
+  background: var(--color-primary); color: var(--color-bg);
+  font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition);
+}
+.form-submit:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-10) 0;
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: var(--space-4);
+}
+.footer-logo {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 600; color: var(--color-text);
+}
+.footer-links { display: flex; gap: var(--space-6); }
+.footer-links a {
+  font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-faint); transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--color-text-muted); }
+.footer-copy { font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* ─── MOBILE NAV MENU ─── */
+.mobile-menu {
+  display: none; position: fixed; inset: 0; z-index: 99;
+  background: var(--color-bg); padding: var(--space-24) var(--space-6) var(--space-8);
+  flex-direction: column; gap: var(--space-2);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; color: var(--color-text);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.mobile-menu a:hover { color: var(--color-primary); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image-wrap { max-width: 320px; margin: 0 auto; }
+  .services-grid { grid-template-columns: 1fr; gap: var(--space-1); }
+  .approach-grid { grid-template-columns: 1fr; }
+  .approach-pullquote { position: static; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .blog-card.featured { grid-row: span 1; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .stat-item:nth-child(3) { border-top: 1px solid var(--color-border); }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+}
+
+/* ─── TESTIMONIAL CAROUSEL ─── */
+.testimonials {
+  background: var(--color-surface);
+  padding-block: clamp(var(--space-12), 6vw, var(--space-20));
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.testimonial-track {
+  max-width: var(--content-narrow);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+  text-align: center;
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.testimonial-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms ease, transform 700ms ease;
+  pointer-events: none;
+  width: 100%;
+}
+.testimonial-slide.active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  animation: slideIn 700ms ease forwards;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.testimonial-quote-mark {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 0.5;
+  color: var(--color-primary);
+  opacity: 0.4;
+  margin-bottom: var(--space-4);
+  user-select: none;
+}
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-text);
+  line-height: 1.5;
+  max-width: 62ch;
+  margin-bottom: var(--space-6);
+}
+.testimonial-attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.testimonial-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+.testimonial-role {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+}
+.testimonial-dot {
+  width: 6px; height: 6px;
+  border-radius: 9999px;
+  background: var(--color-border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--transition), width var(--transition);
+}
+.testimonial-dot.active {
+  background: var(--color-primary);
+  width: 20px;
+}
+
+/* ─── PRESS ─── */
+.press { background: var(--color-bg); }
+.press-grid {
+  margin-top: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.press-item {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  align-items: start;
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-divider);
+  transition: background var(--transition);
+}
+.press-item:first-child { border-top: 1px solid var(--color-divider); }
+.press-outlet-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.press-outlet {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.press-date {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  letter-spacing: 0.05em;
+}
+.press-content {}
+.press-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-bottom: var(--space-3);
+}
+.press-excerpt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 70ch;
+}
+.press-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.press-link:hover {
+  color: var(--color-primary);
+  border-color: rgba(200,169,110,0.4);
+}
+@media (max-width: 700px) {
+  .press-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .press-link { width: fit-content; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Cole Brewton and Kyleb Howell of The Mercer Company Close 115,000 SF Industrial Warehouse Lease at 3113 Glenfield Avenue in Dallas Red Bird Submarket",
+  "datePublished": "2026-05-14",
+  "author": {"@type": "Person", "name": "Cole Brewton"},
+  "publisher": {"@type": "Organization", "name": "Business Insider"},
+  "url": "https://markets.businessinsider.com/news/stocks/cole-brewton-and-kyleb-howell-of-the-mercer-company-close-115-000-sf-industrial-warehouse-lease-at-3113-glenfield-avenue-in-dallas-s-red-bird-submarket-1036155338",
+  "about": {"@type": "Place", "name": "3113 Glenfield Avenue, Dallas, TX — Red Bird Industrial Submarket"}
+}
+
+// Animated counter for stats
+(function() {
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    // Start from ~10% of target for dramatic effect
+    const startVal = Math.floor(target * 0.08);
+
+    function ease(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = ease(progress);
+      const current = Math.floor(startVal + (target - startVal) * eased);
+      el.textContent = prefix + current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => observer.observe(el));
+})();
+
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Cole Brewton Industrial Real Estate Home">
+    <span class="nav-logo-wordmark">
+      <span class="nav-logo-name">COLE BREWTON</span>
+      <span class="nav-logo-designation">Industrial Real Estate</span>
+    </span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li class="nav-cta"><a href="#contact">Get in Touch</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#approach" class="mobile-link">Approach</a>
+  <a href="#press" class="mobile-link">Press</a>
+  <a href="#insights" class="mobile-link">Insights</a>
+  <a href="#contact" class="mobile-link">Get in Touch</a>
+</div>
+
+<!-- HERO -->
+<main>
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" role="img" aria-label="Aerial view of DFW industrial warehouse complex"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Industrial Real Estate · Dallas–Fort Worth</p>
+    <h1 class="hero-title">Built on <em>Deals.</em> Driven by Results.</h1>
+    <p class="hero-subtitle">Industrial real estate advisory for owners, investors, and developers who demand precision, market depth, and a broker who's been in the field — literally.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Let's Talk
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar" role="region" aria-label="Key statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-count="250" data-prefix="$" data-suffix="M+" id="stat-volume">$0M+</div>
+        <div class="stat-label">Sales Volume</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="300" data-prefix="" data-suffix="+" id="stat-transactions">0+</div>
+        <div class="stat-label">Transactions Closed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">SIOR</div>
+        <div class="stat-label">Member Associate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Client Focus</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-image-bg"></div>
+        <img
+          src="head-shotBW.jpg" style="background:var(--color-surface-offset)"
+          alt="Cole Brewton, Industrial Real Estate Broker, Dallas-Fort Worth"
+          class="about-photo"
+          width="380" height="480"
+          loading="lazy"
+          onerror="this.style.background='var(--color-surface-offset)';this.alt='Cole Brewton'"
+        >
+        <div class="about-credentials">
+          <div class="credential-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            SIOR MA
+          </div>
+          <div class="credential-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            NAIOP Developing Leader
+          </div>
+          <div class="credential-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Dallas, TX
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow" id="about-heading">About</p>
+        <h2 class="section-title">The Industrial Broker Who Knows the Asset From the Inside Out</h2>
+        <p class="section-body">Before Cole Brewton ever walked into a brokerage, he was on the job site — managing heavy civil construction projects, coordinating logistics, overseeing acquisitions, and running crews in conditions that demanded precision and accountability. That hands-on foundation doesn't just inform his work. It <em>defines</em> it.</p>
+        <p class="section-body" style="margin-top: var(--space-4);">Since launching his brokerage career in 2021, Cole has closed over 300 industrial transactions and advised on more than $250 million in sales volume — consistently ranking as a top producer across every market he's operated in. His trajectory from Louisiana's top industrial broker to a DFW-focused specialist in Dallas–Fort Worth reflects both his adaptability and the depth of his market conviction.</p>
+        <p class="section-body" style="margin-top: var(--space-4);">Today, Cole works with industrial owners, investors, and developers across the Dallas–Fort Worth metroplex — one of the most active industrial markets in the country — delivering advisory that goes beyond the transaction to shape long-term asset strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <p class="section-eyebrow" id="services-heading">Services</p>
+    <h2 class="section-title">What I Do</h2>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="service-number">01</div>
+        <h3 class="service-title">Investment Sales</h3>
+        <p class="service-body">Disposition and acquisition advisory for industrial assets — from single-tenant net-lease properties to multi-building portfolios. Cole brings capital markets fluency, deep buyer/seller relationships, and the market intelligence to execute at the highest level.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">02</div>
+        <h3 class="service-title">Owner Representation</h3>
+        <p class="service-body">Leasing, renewal, and disposition strategy for industrial property owners. Cole acts as a true partner — not just a listing agent — managing the full lifecycle of an asset with a focus on long-term value creation and occupancy optimization.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">03</div>
+        <h3 class="service-title">New Development</h3>
+        <p class="service-body">Site selection, land advisory, and build-to-suit consulting for developers and owner-users. Cole's background in civil construction gives him an operational perspective that most brokers simply don't have — translating complex project requirements into actionable real estate strategy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="section approach" id="approach" aria-labelledby="approach-heading">
+  <div class="container">
+    <p class="section-eyebrow" id="approach-heading">How I Work</p>
+    <h2 class="section-title">The Approach</h2>
+    <div class="approach-grid">
+      <div class="approach-items">
+        <div class="approach-item">
+          <div class="approach-num">I</div>
+          <div>
+            <h3 class="approach-item-title">Market Intelligence First</h3>
+            <p class="approach-item-body">Every engagement starts with data — vacancy trends, absorption rates, cap rate movement, and competitive supply pipelines. DFW's industrial market moves fast, and positioning is everything.</p>
+          </div>
+        </div>
+        <div class="approach-item">
+          <div class="approach-num">II</div>
+          <div>
+            <h3 class="approach-item-title">Construction-Informed Analysis</h3>
+            <p class="approach-item-body">Clear heights, dock configurations, power capacity, site coverage, and construction quality — Cole evaluates industrial assets with the eye of someone who has built them. No guesswork, no surprises.</p>
+          </div>
+        </div>
+        <div class="approach-item">
+          <div class="approach-num">III</div>
+          <div>
+            <h3 class="approach-item-title">Relationships That Move Deals</h3>
+            <p class="approach-item-body">300+ closed transactions means 300+ relationships with owners, tenants, investors, lenders, and developers. That network is your advantage — off-market access, qualified buyers, and deal flow that never hits the open market.</p>
+          </div>
+        </div>
+        <div class="approach-item">
+          <div class="approach-num">IV</div>
+          <div>
+            <h3 class="approach-item-title">Direct. Accountable. Done.</h3>
+            <p class="approach-item-body">Cole is your broker — not a team, not an assistant. You get his direct attention, his direct line, and his direct accountability from the first call to the closing table.</p>
+          </div>
+        </div>
+      </div>
+      <div class="approach-pullquote">
+        <p class="pullquote-text">"The best industrial brokers aren't just advisors — they're operators who understand the asset from the <em>ground up.</em>"</p>
+        <p class="pullquote-attr">— Cole Brewton, SIOR MA</p>
+        <div style="margin-top: var(--space-8); padding-top: var(--space-8); border-top: 1px solid var(--color-border);">
+          <p style="font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-4);">Coverage Area</p>
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7;">Dallas–Fort Worth Metroplex — including Dallas, Fort Worth, Irving, Grand Prairie, Arlington, Garland, Mesquite, Hutchins, Lancaster, Alliance, and all major DFW industrial submarkets.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" aria-label="Client testimonials">
+  <div class="testimonial-track">
+    <div class="testimonial-slide" role="group" aria-label="Testimonial 1 of 3">
+      <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
+      <p class="testimonial-text">Cole Brewton played an integral role in ensuring we found the best deal and the right property for our business. The deal we made allowed us to save on costs and increase our operations at the same time. His insight to the DFW market along with his prompt and attentive service made the process seamless.</p>
+      <div class="testimonial-attribution">
+        <span class="testimonial-name">Jason Mei</span>
+        <span class="testimonial-role">President · Tradeforce Inc</span>
+      </div>
+    </div>
+    <div class="testimonial-slide" role="group" aria-label="Testimonial 2 of 3">
+      <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
+      <p class="testimonial-text">We had an excellent experience working with Cole Brewton. Cole was highly professional, consistently communicative, and remained persistent throughout the process. Thanks to his determination and market knowledge, we secured the right deal. Highly recommend.</p>
+      <div class="testimonial-attribution">
+        <span class="testimonial-name">Larry Hageman</span>
+        <span class="testimonial-role">COO · Rock Equipment Rentals, Inc</span>
+      </div>
+    </div>
+    <div class="testimonial-slide active" role="group" aria-label="Testimonial 3 of 3">
+      <div class="testimonial-quote-mark" aria-hidden="true">&ldquo;</div>
+      <p class="testimonial-text">Cole is incredibly knowledgeable about the DFW industrial market and very hard working. He consistently brings valuable market insights and is excellent at uncovering off-market opportunities. His dedication and proactive approach set him apart from other brokers in the industry, and we consider him a valuable asset.</p>
+      <div class="testimonial-attribution">
+        <span class="testimonial-name">Jack Crow &amp; Wilson Bauer</span>
+        <span class="testimonial-role">Founders · Shoal Creek Capital</span>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial-dots" role="tablist" aria-label="Testimonial navigation">
+    <button class="testimonial-dot" role="tab" aria-selected="false" aria-label="Show testimonial 1" data-index="0"></button>
+    <button class="testimonial-dot" role="tab" aria-selected="false" aria-label="Show testimonial 2" data-index="1"></button>
+    <button class="testimonial-dot active" role="tab" aria-selected="true" aria-label="Show testimonial 3" data-index="2"></button>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="section press" id="press" aria-labelledby="press-heading">
+  <div class="container">
+    <p class="section-eyebrow" id="press-heading">Press</p>
+    <h2 class="section-title">In the News</h2>
+    <div class="press-grid">
+
+      <div class="press-item">
+        <div class="press-outlet-wrap">
+          <span class="press-outlet">Business Insider</span>
+          <span class="press-date">May 14, 2026</span>
+        </div>
+        <div class="press-content">
+          <h3 class="press-headline">Cole Brewton and Kyleb Howell of The Mercer Company Close 115,000 SF Industrial Warehouse Lease at 3113 Glenfield Avenue in Dallas's Red Bird Submarket</h3>
+          <p class="press-excerpt">Mercer Company brokers Cole Brewton and Kyleb Howell completed an off-market 115,000-square-foot warehouse and distribution lease at 3113 Glenfield Avenue in Dallas's Red Bird submarket — one of the largest industrial transactions completed in the submarket in 2026.</p>
+        </div>
+        <a
+          href="https://markets.businessinsider.com/news/stocks/cole-brewton-and-kyleb-howell-of-the-mercer-company-close-115-000-sf-industrial-warehouse-lease-at-3113-glenfield-avenue-in-dallas-s-red-bird-submarket-1036155338"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="press-link"
+          aria-label="Read full article on Business Insider"
+        >
+          Read Story
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / INSIGHTS -->
+<section class="section blog" id="insights" aria-labelledby="insights-heading">
+  <div class="container">
+    <p class="section-eyebrow" id="insights-heading">Market Insights</p>
+    <h2 class="section-title">Industrial Intelligence</h2>
+    <p class="blog-note">Market intelligence on DFW industrial real estate — cap rates, vacancy trends, submarket performance, and deal structure.</p>
+    <div class="blog-grid">
+      <article class="blog-card featured" onclick="window.location='dfwq12026.html'" style="cursor:pointer;">
+        <p class="blog-tag">Market Analysis</p>
+        <h3 class="blog-card-title">Dallas–Fort Worth Industrial Real Estate Market Report: Q1 2026</h3>
+        <p class="blog-excerpt">Vacancy at 9.0% — six straight quarters of improvement. Net absorption 5.2M SF. Rents up to $8.43/SF NNN. Full submarket breakdown, product type analysis, and Q2 outlook across the DFW industrial market.</p>
+        <div class="blog-meta">
+          <span>Cole Brewton</span>
+          <span>Market Report</span>
+          <span>May 14, 2026</span>
+        </div>
+        <a href="dfwq12026.html" style="display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;font-size:var(--text-xs);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-primary);">
+          Read Report
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="blog-card">
+        <p class="blog-tag">Investment</p>
+        <h3 class="blog-card-title">Cap Rate Compression in DFW Industrial: What Sellers Should Know Now</h3>
+        <p class="blog-excerpt">A practical breakdown of how cap rates are moving across DFW's core industrial submarkets and what it means for pricing strategy.</p>
+        <div class="blog-meta"><span>Coming Soon</span></div>
+      </article>
+      <article class="blog-card">
+        <p class="blog-tag">Development</p>
+        <h3 class="blog-card-title">Build-to-Suit vs. Spec: Choosing the Right Development Path for Your Industrial Project</h3>
+        <p class="blog-excerpt">From a broker who's been on both sides of the construction equation — the real tradeoffs between BTS and spec industrial development.</p>
+        <div class="blog-meta"><span>Coming Soon</span></div>
+      </article>
+    </div>
+    <div class="blog-cta-row">
+      <a href="#contact" class="btn-ghost">Get Notified When New Posts Drop</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <p class="section-eyebrow" id="contact-heading">Contact</p>
+        <h2 class="contact-tagline">Ready to talk <em>industrial?</em></h2>
+        <p class="contact-body">Whether you're looking to sell, acquire, lease, or develop industrial property in DFW — or you want a second opinion on a deal in motion — reach out directly. No intake forms, no gatekeepers.</p>
+        <div class="contact-links">
+          <a href="mailto:cbrewton@mercer-company.com" class="contact-link">
+            <div class="contact-link-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            cbrewton@mercer-company.com
+          </a>
+          <a href="tel:+19726891130" class="contact-link">
+            <div class="contact-link-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.61 4.5 2 2 0 0 1 3.59 2.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.97-1.97a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            972-689-1130
+          </a>
+          <a href="https://www.linkedin.com/in/colebrewton" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <div class="contact-link-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            linkedin.com/in/colebrewton
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">How can I help?</label>
+            <textarea class="form-input" id="message" name="message" placeholder="Tell me about your industrial real estate need..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo" style="display:flex;flex-direction:column;gap:3px;padding-bottom:5px;border-bottom:1px solid var(--color-primary);width:fit-content;">
+        <span style="font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-text);line-height:1;">COLE BREWTON</span>
+        <span style="font-family:var(--font-body);font-size:0.6rem;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:var(--color-primary);line-height:1;">Industrial Real Estate</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#press">Press</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/colebrewton" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <p class="footer-copy">© 2026 Cole Brewton · Dallas, TX</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = r.getAttribute('data-theme') || 'dark';
+  function setTheme(theme) {
+    d = theme;
+    r.setAttribute('data-theme', d);
+    if (t) {
+      t.setAttribute('aria-label', 'Switch to ' + (d === 'dark' ? 'light' : 'dark') + ' mode');
+      t.innerHTML = d === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+    }
+  }
+  setTheme(d);
+  if (t) t.addEventListener('click', () => setTheme(d === 'dark' ? 'light' : 'dark'));
+})();
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  });
+});
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = 'var(--color-text-muted)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .approach-item, .blog-card, .stat-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 600ms ease, transform 600ms ease';
+  observer.observe(el);
+});
+
+// Testimonial carousel
+(function() {
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.testimonial-dot');
+  let current = 2;
+  let timer;
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    dots[current].setAttribute('aria-selected', 'false');
+    current = index;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    dots[current].setAttribute('aria-selected', 'true');
+  }
+
+  function next() {
+    goTo((current + 1) % slides.length);
+  }
+
+  function startTimer() {
+    timer = setInterval(next, 10000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goTo(parseInt(dot.dataset.index));
+      resetTimer();
+    });
+  });
+
+  startTimer();
+})();
+
+
+// Animated counter for stats
+(function() {
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    // Start from ~10% of target for dramatic effect
+    const startVal = Math.floor(target * 0.08);
+
+    function ease(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = ease(progress);
+      const current = Math.floor(startVal + (target - startVal) * eased);
+      el.textContent = prefix + current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => observer.observe(el));
+})();
+
+</script>
+</body>
+</html>
